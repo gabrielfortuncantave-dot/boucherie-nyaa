@@ -1,4 +1,4 @@
-/* Boucherie Nyaa : refonte (maquette). Panier, réservation de créneau, fiches produit. Aucun envoi réel : démonstration. */
+/* Boucherie Nyaa : refonte (maquette). Panier, précommande avec créneau, fiches produit. Aucun envoi réel : démonstration. */
 (function () {
   'use strict';
   var P = window.NYAA_PRODUCTS || [];
@@ -27,7 +27,7 @@
 
   var CATS = [
     { k: 'exception', n: 'Viandes d’exception', raw: ['wagyu', 'angus', 'galice', 'mature', 'argentin'], sub: [['wagyu', 'Wagyu'], ['angus', 'Black Angus'], ['galice', 'Galice'], ['mature', 'Maturé'], ['argentin', 'Argentin']], t: 'Wagyu, Black Angus, Galice, bœuf maturé et bœuf argentin : nos viandes de caractère.' },
-    { k: 'fetes', n: 'Fêtes de fin d’année', raw: ['fetes'], t: 'Chapon fermier, dinde fermière, canard, poularde, foie gras : la table de fêtes se réserve dès maintenant.' },
+    { k: 'fetes', n: 'Fêtes de fin d’année', raw: ['fetes'], t: 'Chapon fermier, dinde fermière, canard, poularde, foie gras : la table de fêtes se précommande dès maintenant.' },
     { k: 'boeuf', n: 'Bœuf', raw: ['boeuf', 'boeufbio'], sub: [['boeuf', 'Tradition'], ['boeufbio', 'Bio']], t: 'Viande d’origine France, découpée en France et emballée à la commande.' },
     { k: 'veau', n: 'Veau', raw: ['veau'], t: 'Rôtis, escalopes et pièces à cuisiner, d’origine France.' },
     { k: 'agneau', n: 'Agneau', raw: ['agneau', 'agneaubio'], sub: [['agneau', 'Tradition'], ['agneaubio', 'Bio']], t: 'Gigot, épaule, côtes et morceaux à mijoter. En Bio : agneau du Périgord.' },
@@ -63,7 +63,7 @@
   function renderCart() {
     var n = count(), b = $('#cartN'); if (b) { b.textContent = n; b.hidden = !n; }
     var body = $('#drB'), foot = $('#drF'); if (!body) return;
-    if (!cart.length) { body.innerHTML = '<div class="empty"><b>Votre panier est vide</b>Choisissez vos pièces, puis réservez votre créneau de retrait ou de livraison.</div>'; foot.hidden = true; return; }
+    if (!cart.length) { body.innerHTML = '<div class="empty"><b>Votre panier est vide</b>Choisissez vos pièces, puis précommandez pour le créneau de retrait ou de livraison de votre choix.</div>'; foot.hidden = true; return; }
     foot.hidden = false; body.innerHTML = cart.map(lineHTML).join('');
     var s = subtotal(), left = SHOP.freeFrom - s;
     $('#drSub').textContent = fmt(s);
@@ -127,23 +127,23 @@
     '<div class="demo-bar">Maquette de refonte réalisée par <b>Gabriel Fortun</b>. Ce n’est pas le site officiel de Boucherie Nyaa, aucune commande n’est transmise.</div>' +
     '<header class="hdr" id="hdr"><div class="wrap hdr-in"><a class="logo" href="index.html" aria-label="Boucherie Nyaa, accueil"><img src="img/logo.png" alt="Boucherie Nyaa" width="1305" height="247"></a>' +
     '<nav class="nav" aria-label="Navigation principale">' + navHTML + '</nav>' +
-    '<div class="hdr-act"><a class="hdr-tel" href="' + SHOP.telHref + '">' + SHOP.tel + '</a><a class="btn btn-sm" href="reservation.html">Réserver</a>' +
+    '<div class="hdr-act"><a class="hdr-tel" href="' + SHOP.telHref + '">' + SHOP.tel + '</a><a class="btn btn-sm" href="precommande.html">Précommander</a>' +
     '<button class="cart-btn" id="cartBtn" aria-label="Ouvrir le panier"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.5 6.5h13l-1 11h-11z"/><path d="M7 6.5V5a3 3 0 0 1 6 0v1.5"/></svg><span class="cart-n" id="cartN" hidden>0</span></button>' +
     '<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i><span></span><span></span></i></button></div></div></header>' +
-    '<nav class="mnav" id="mnav" aria-label="Menu mobile">' + navHTML + '<a class="btn" href="reservation.html">Réserver un créneau</a><small>' + SHOP.tel + '<br>598 route d’Andrésy, 78955 Carrières-sous-Poissy</small></nav>');
+    '<nav class="mnav" id="mnav" aria-label="Menu mobile">' + navHTML + '<a class="btn" href="precommande.html">Précommander</a><small>' + SHOP.tel + '<br>598 route d’Andrésy, 78955 Carrières-sous-Poissy</small></nav>');
   document.body.insertAdjacentHTML('beforeend',
     '<footer class="ftr"><div class="wrap"><div class="ftr-g"><div><img class="lg" src="img/logo.png" alt="Boucherie Nyaa" width="1305" height="247" loading="lazy"><p>Boucherie halal et bio, viandes d’exception. Retrait Drive à Carrières-sous-Poissy et livraison partout en France en 48 h.</p>' +
     '<div class="soc"><a href="https://www.instagram.com/boucherienyaa/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="14" height="14" rx="4"/><circle cx="9" cy="9" r="3.2"/><circle cx="13" cy="5" r=".6" fill="currentColor"/></svg></a>' +
     '<a href="https://www.facebook.com/BoucherieNyaa/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10.5 16V9.5h2l.4-2.5h-2.4V5.6c0-.8.3-1.3 1.4-1.3H13V2.1C12.700 2 12 2 11.3 2 9.500 2 8.300 3.100 8.300 5.200V7H6v2.500h2.300V16"/></svg></a>' +
     '<a href="https://www.youtube.com/channel/UC7celUznzeT_tRM_O1xB0Pw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.500" y="4" width="15" height="10" rx="3"/><path d="m7.500 6.800 3.800 2.200-3.800 2.200z"/></svg></a></div></div>' +
     '<div><h4>La Boutique</h4><ul>' + CATS.slice(0, 6).map(function (c) { return '<li><a href="boutique.html#' + c.k + '">' + c.n + '</a></li>'; }).join('') + '<li><a href="boutique.html#traiteur">Traiteur</a></li></ul></div>' +
-    '<div><h4>Services</h4><ul><li><a href="reservation.html">Réserver un créneau</a></li><li><a href="index.html#service">Retrait Drive</a></li><li><a href="index.html#service">Livraison en 48 h</a></li><li><a href="reservation.html#sur-mesure">Commande sur mesure</a></li><li><a href="maison.html#pro">Professionnels</a></li></ul></div>' +
+    '<div><h4>Services</h4><ul><li><a href="precommande.html">Précommander</a></li><li><a href="index.html#service">Retrait Drive</a></li><li><a href="index.html#service">Livraison en 48 h</a></li><li><a href="precommande.html#sur-mesure">Commande sur mesure</a></li><li><a href="maison.html#pro">Professionnels</a></li></ul></div>' +
     '<div><h4>Nous trouver</h4><ul><li>598 route d’Andrésy<br>78955 Carrières-sous-Poissy</li><li><a href="' + SHOP.telHref + '">' + SHOP.tel + '</a></li><li><a href="mailto:' + SHOP.mail + '">' + SHOP.mail + '</a></li><li><a href="https://www.boucherie-nyaa.com/2020/content/3-cgv" target="_blank" rel="noopener">C.G.V</a> · <a href="https://www.boucherie-nyaa.com/2020/content/2-mentions-legales" target="_blank" rel="noopener">Mentions légales</a></li></ul></div></div>' +
     '<div class="ftr-b"><span>© 2026 Boucherie Nyaa · SIRET 451 842 751 00013 · Paiement sécurisé 3D Secure</span><span>Maquette de refonte : Gabriel Fortun</span></div></div></footer>' +
-    '<div class="mbar"><a href="' + SHOP.telHref + '">Appeler</a><a href="reservation.html">Réserver un créneau</a></div>' +
+    '<div class="mbar"><a href="' + SHOP.telHref + '">Appeler</a><a href="precommande.html">Précommander</a></div>' +
     '<div class="scrim" id="scrim"></div>' +
     '<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true"><div class="dr-h"><h2>Votre panier</h2><button class="x" data-close aria-label="Fermer le panier">' + CROSS + '</button></div><div class="dr-b" id="drB"></div>' +
-    '<div class="dr-f" id="drF"><div class="tot big"><span>Sous-total</span><b id="drSub"></b></div><div class="prog" id="drProg"></div><p class="prog-t" id="drProgT"></p><a class="btn btn-block" href="reservation.html">Réserver mon créneau ' + ARROW + '</a></div></aside>' +
+    '<div class="dr-f" id="drF"><div class="tot big"><span>Sous-total</span><b id="drSub"></b></div><div class="prog" id="drProg"></div><p class="prog-t" id="drProgT"></p><a class="btn btn-block" href="precommande.html">Précommander ' + ARROW + '</a></div></aside>' +
     '<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fiche produit"><div class="modal-c" id="modalC"></div></div>' +
     '<div class="toast" id="toast" role="status"></div>');
 
@@ -232,7 +232,7 @@
     if (rail) rail.innerHTML = ['543', '715', '716', '607', '718', '724', '545', '725'].map(function (id) { return byId[id] ? card(byId[id]) : ''; }).join('');
     $$('[data-from]').forEach(function (el) { var m = Math.min.apply(null, P.filter(function (p) { return p.c.indexOf(el.dataset.from) > -1; }).map(function (p) { return p.p; })); el.textContent = 'dès ' + fmt(m); });
     var fr = $('#fetesRail'); if (fr) fr.innerHTML = ['699', '702', '703', '688', '708', '706'].map(function (id) { return byId[id] ? card(byId[id]) : ''; }).join('');
-    // barre de réservation
+    // barre de précommande
     var mode = 'drive', selD = $('#bkDate'), selS = $('#bkSlot'), slotWrap = $('#bkSlotWrap');
     var fillSlots = function () {
       if (mode === 'livraison') { slotWrap.querySelector('.book-lbl').textContent = 'Transport'; selS.innerHTML = '<option>Colis réfrigéré Chronofresh</option>'; selS.disabled = true; return; }
@@ -246,7 +246,7 @@
     selD.addEventListener('change', fillSlots); fillDates();
     $('#bkGo').addEventListener('click', function () {
       store.set('nyaa_booking', { mode: mode, date: selD.value, slot: mode === 'drive' ? selS.value : null });
-      location.href = count() ? 'reservation.html?etape=2' : 'boutique.html?creneau=1';
+      location.href = count() ? 'precommande.html?etape=2' : 'boutique.html?creneau=1';
     });
   }
 
@@ -277,8 +277,8 @@
     if (/creneau=1/.test(location.search) && booking) setTimeout(function () { toast('Créneau retenu : ' + bookingLabel(booking) + '. Composez votre panier.'); }, 500);
   }
 
-  /* ================= RÉSERVATION ================= */
-  if (page === 'reservation') {
+  /* ================= PRÉCOMMANDE ================= */
+  if (page === 'precommande') {
     var st = { step: 1, mode: (booking && booking.mode) || 'drive', date: (booking && booking.date) || '', slot: (booking && booking.slot) || '' };
     var panes = $$('.pane'), stepEls = $$('#stepper li');
     var fee = function () { return st.mode === 'livraison' ? shipFee(subtotal()) : 0; };
