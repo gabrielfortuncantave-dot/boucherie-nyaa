@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Précommander · Boucherie Nyaa</title>
+<meta name="description" content="Précommandez en ligne et choisissez votre créneau de retrait Drive ou votre livraison en 48 h. Commande préparée le jour même par nos bouchers.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="precommande">
+<main id="main">
+<section class="ph"><img src="img/boutique-interieur.webp" alt="" width="1600" height="1067"><div class="wrap"><p class="eyebrow">Précommande en ligne</p><h1 class="h-l" style="font-size:clamp(2.5rem,5.6vw,4.8rem)">Précommandez <em>vos pièces</em></h1><p class="lead">Retrait Drive gratuit à la boucherie, ou livraison partout en France en 48 h. Votre commande est découpée le jour même.</p></div></section>
+
+<div class="wrap" id="flowTop" style="padding-top:40px">
+  <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-tab="order" aria-selected="true">Ma précommande</button><button type="button" role="tab" data-tab="custom" aria-selected="false">Demande sur mesure</button></div>
+</div>
+
+<div id="tabOrder">
+<div class="wrap flow" id="flow" style="padding-top:0">
+  <div>
+    <ol class="stepper" id="stepper"><li class="on"><i>1</i><span>Panier</span></li><li><i>2</i><span>Créneau</span></li><li><i>3</i><span>Coordonnées</span></li><li><i>4</i><span>Confirmation</span></li></ol>
+
+    <div class="pane on">
+      <h2>Votre panier</h2>
+      <p class="muted">Vérifiez vos pièces avant de choisir votre créneau.</p>
+      <div class="empty" id="p1Empty" style="border:1px solid var(--line);padding:56px 20px"><b>Votre panier est vide</b>Commencez par choisir vos pièces dans la boutique.<br><br><a class="btn" href="boutique.html">Aller à la boutique <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a></div>
+      <div id="p1Lines"></div>
+      <div class="nav-b"><a class="btn btn-ghost" href="boutique.html">Continuer mes achats</a><button class="btn" id="n1" type="button" data-go="2">Choisir mon créneau <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></button></div>
+    </div>
+
+    <div class="pane">
+      <h2>Retrait ou livraison</h2>
+      <p class="muted">Choisissez comment recevoir votre commande, puis le jour qui vous convient.</p>
+      <div class="modes" id="modes">
+        <button type="button" class="mode" data-mode="drive" aria-pressed="true"><b>Gratuit</b><span class="h">Retrait Drive</span><span class="t">À la boucherie de Carrières-sous-Poissy. Commande préparée le jour du retrait.</span></button>
+        <button type="button" class="mode" data-mode="livraison" aria-pressed="false"><b id="feeL"></b><span class="h">Livraison en 48 h</span><span class="t">Partout en France avec Chronofresh, en colis réfrigéré. Offerte dès 120 € d’achat.</span></button>
+      </div>
+      <span class="sub-l">Le jour</span>
+      <div class="days" id="days"></div>
+      <span class="sub-l">Le créneau</span>
+      <div id="slots"></div>
+      <div class="nav-b"><button class="btn btn-ghost" type="button" data-go="1">Retour</button><button class="btn" id="n2" type="button" data-go="3">Mes coordonnées <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></button></div>
+    </div>
+
+    <div class="pane">
+      <h2>Vos coordonnées</h2>
+      <p class="muted">Pour préparer votre commande et vous prévenir dès qu’elle est prête.</p>
+      <form class="form" id="coords">
+        <label>Prénom<input class="fld" name="prenom" required autocomplete="given-name"></label>
+        <label>Nom<input class="fld" name="nom" required autocomplete="family-name"></label>
+        <label>Téléphone<input class="fld" name="tel" type="tel" required autocomplete="tel"></label>
+        <label>E-mail<input class="fld" name="email" type="email" required autocomplete="email"></label>
+        <div class="full form" id="shipFields" hidden>
+          <label class="full">Adresse de livraison<input class="fld" name="adresse" autocomplete="street-address"></label>
+          <label>Code postal<input class="fld" name="cp" inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code"></label>
+          <label>Ville<input class="fld" name="ville" autocomplete="address-level2"></label>
+        </div>
+        <label class="full">Un mot pour le boucher (facultatif)<textarea class="fld" name="note" placeholder="Épaisseur des tranches, cuisson prévue, occasion…"></textarea></label>
+        <label class="chk full"><input type="checkbox" required><span>J’accepte les conditions générales de vente. Le paiement sécurisé par carte (3D Secure) s’effectue à l’étape suivante sur le site final.</span></label>
+        <div class="nav-b full" style="margin-top:14px"><button class="btn btn-ghost" type="button" data-go="2">Retour</button><button class="btn" type="submit">Confirmer ma précommande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></button></div>
+      </form>
+    </div>
+
+    <div class="pane">
+      <div class="done-box">
+        <p class="eyebrow center">Précommande enregistrée</p>
+        <h2>Merci, à très vite</h2>
+        <div class="ref" id="ref"></div>
+        <p class="muted">Conservez cette référence. Elle vous sera demandée au retrait.</p>
+        <dl id="doneDl"></dl>
+        <div class="hero-cta" style="justify-content:center;animation:none"><a class="btn" id="ics" href="#">Ajouter à mon agenda</a><a class="btn btn-ghost" href="boutique.html">Retour à la boutique</a></div>
+        <p class="note" style="text-align:left;max-width:520px;margin:28px auto 0">Maquette de démonstration : aucune commande n’a été transmise à la boucherie et aucun paiement n’a eu lieu.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="recap" id="recap" aria-label="Récapitulatif">
+    <h3>Récapitulatif</h3>
+    <div class="recap-b" id="rcB"></div>
+    <div class="recap-slot" id="rcSlot"></div>
+    <div class="recap-f">
+      <div class="tot"><span>Sous-total</span><span id="rcSub"></span></div>
+      <div class="tot"><span id="rcShipL"></span><span id="rcShip"></span></div>
+      <div class="tot big" style="margin-top:.8rem"><span>Total</span><b id="rcTot"></b></div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<div id="tabCustom" hidden>
+<div class="wrap split" style="align-items:start;padding-bottom:120px">
+  <div>
+    <h2 class="h-m" style="margin-bottom:1rem">Une pièce rare, une réception, <em>une table de fêtes</em></h2>
+    <p class="lead">Décrivez votre projet : nos bouchers vous rappellent pour vous conseiller et mettre vos pièces de côté.</p>
+    <ul class="pts">
+      <li><i>01</i><div><h3>Pièces d’exception</h3><p>Wagyu, Galice, bœuf maturé : précommandez la pièce et la découpe de votre choix.</p></div></li>
+      <li><i>02</i><div><h3>Fêtes de fin d’année</h3><p>Chapon de Bresse, dinde fermière, poularde, foie gras et farces maison.</p></div></li>
+      <li><i>03</i><div><h3>Traiteur et réceptions</h3><p>Plateaux de charcuterie halal, de fromages et de raclette, de 4 à 30 convives.</p></div></li>
+    </ul>
+    <p class="muted">Vous préférez en parler ? <a href="tel:+33139743880" style="color:var(--brass-l)">01 39 74 38 80</a></p>
+  </div>
+  <div>
+    <form class="form" data-demo>
+      <label class="full">Votre demande<select class="fld" name="type" required><option>Pièce d’exception</option><option>Commande de fêtes</option><option>Traiteur et réception</option><option>Autre demande</option></select></label>
+      <label>Date souhaitée<input class="fld" type="date" id="cDate" name="date" required></label>
+      <label>Nombre de convives<input class="fld" type="number" name="convives" min="1" max="200" placeholder="8"></label>
+      <label>Prénom et nom<input class="fld" name="nom" required autocomplete="name"></label>
+      <label>Téléphone<input class="fld" name="tel" type="tel" required autocomplete="tel"></label>
+      <label class="full">E-mail<input class="fld" name="email" type="email" required autocomplete="email"></label>
+      <label class="full">Votre projet<textarea class="fld" name="message" required placeholder="Les pièces souhaitées, le nombre d’invités, vos envies…"></textarea></label>
+      <div class="full"><button class="btn btn-block" type="submit">Envoyer ma demande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></button></div>
+    </form>
+    <div class="ok-msg" hidden><b>Demande bien notée</b><p>Sur le site final, nos bouchers vous rappellent pour confirmer. Maquette de démonstration : rien n’a été envoyé.</p></div>
+  </div>
+</div>
+</div>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

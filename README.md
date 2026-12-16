@@ -2,7 +2,7 @@
 
 Maquette de démonstration réalisée par Gabriel Fortun (gabrielfortun.com).
 
-Ce n'est pas le site officiel de Boucherie Nyaa. Aucune commande, aucun paiement et aucun formulaire ne sont transmis : le panier, la réservation de créneau et les formulaires sont des démonstrations côté navigateur.
+Ce n'est pas le site officiel de Boucherie Nyaa. Aucune commande, aucun paiement et aucun formulaire ne sont transmis : le panier, la précommande avec créneau et les formulaires sont des démonstrations côté navigateur.
 
 Le site officiel de la boucherie est https://www.boucherie-nyaa.com
 
