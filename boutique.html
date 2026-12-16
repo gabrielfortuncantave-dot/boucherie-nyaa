@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Boutique · Boucherie Nyaa</title>
+<meta name="description" content="Bœuf, veau, agneau, volaille, charcuterie, traiteur et viandes d’exception : commandez en ligne et réservez votre créneau de retrait ou de livraison.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="boutique">
+<main id="main">
+<section class="ph"><img src="img/cave.webp" alt="" width="1600" height="1067"><div class="wrap"><p class="eyebrow">La Boutique</p><h1 class="h-l" style="font-size:clamp(2.5rem,5.6vw,4.8rem)">Choisissez vos pièces,<br><em>nous les préparons.</em></h1><p class="lead">150 produits halal, dont une gamme Bio et nos viandes d’exception. Découpés le jour même, à retirer au Drive ou livrés en 48 h.</p></div></section>
+
+<div class="wrap shop" id="shopTop">
+  <aside class="side" aria-label="Rayons">
+    <h4>Rayons</h4>
+    <ul class="cats" id="cats"></ul>
+    <div class="side-x"><h4>Un conseil ?</h4><p class="muted" style="font-size:.92rem">Nos bouchers vous répondent au <a href="tel:+33139743880" style="color:var(--brass-l);white-space:nowrap">01 39 74 38 80</a>.</p></div>
+  </aside>
+  <div>
+    <div class="tools">
+      <h2 id="catName"></h2>
+      <input class="fld" id="search" type="search" placeholder="Rechercher une pièce" aria-label="Rechercher un produit">
+      <select class="fld" id="sort" aria-label="Trier les produits"><option value="d">Notre sélection</option><option value="a">Prix croissant</option><option value="z">Prix décroissant</option><option value="n">Nom, de A à Z</option></select>
+    </div>
+    <p class="cat-intro" id="catIntro"></p>
+    <div class="subs" id="subs"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" style="margin-top:40px">L’emballage sous vide est proposé pour les quantités à partir de 500 g. Les poids des pièces entières sont indicatifs.</p>
+  </div>
+</div>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Boucherie Nyaa · Boucherie d’exception halal et bio · Drive et livraison en 48 h</title>
+<meta name="description" content="Wagyu, Black Angus, Galice, bœuf maturé, volailles de Bresse. Boucherie halal et bio à Carrières-sous-Poissy : réservez votre créneau de retrait Drive ou faites-vous livrer partout en France en 48 h.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+<main id="main">
+
+<section class="hero">
+  <div class="hero-img"><img src="img/hero.webp" alt="Un boucher de la maison présente un train de côtes de bœuf maturé" width="1280" height="1600" fetchpriority="high"></div>
+  <!-- CONFIRM: note et nombre d'avis relevés sur la fiche Google le 16/12/2026 -->
+  <div class="hero-note"><b>4,6</b><span class="stars">★★★★★</span><br>1 177 avis Google</div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow">Boucherie d’exception · Halal &amp; Bio</p>
+      <h1 class="h-xl"><span><i>La boucherie</i></span><span><i>des grandes tables,</i></span><span><i><em>chez vous.</em></i></span></h1>
+      <p class="lead">Wagyu, Black Angus, Galice, bœuf maturé, volailles de Bresse. Sélectionnés depuis plus de 15 ans, découpés le jour même par nos bouchers, à retirer au Drive ou livrés partout en France en 48 h.</p>
+      <div class="hero-cta">
+        <a class="btn" href="boutique.html">Découvrir la boutique <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.500 3.500 14 8l-4.500 4.500"/></svg></a>
+        <a class="btn btn-ghost" href="boutique.html#exception">Viandes d’exception</a>
+      </div>
+    </div>
+    <div class="book" role="group" aria-label="Réserver un créneau">
+      <div><span class="book-lbl">Je réserve</span><div class="seg" id="bkMode"><button type="button" data-mode="drive" aria-pressed="true">Retrait Drive</button><button type="button" data-mode="livraison" aria-pressed="false">Livraison 48 h</button></div></div>
+      <div><label class="book-lbl" for="bkDate">Date</label><select id="bkDate"></select></div>
+      <div id="bkSlotWrap"><label class="book-lbl" for="bkSlot">Créneau</label><select id="bkSlot"></select></div>
+      <div><button class="btn" id="bkGo" type="button">Réserver</button></div>
+    </div>
+    <p class="book-hint">Retrait Drive gratuit, commande préparée le jour même. Livraison offerte dès 120 € d’achat.</p>
+  </div>
+</section>
+
+<section class="strip" aria-label="La maison en chiffres">
+  <div class="wrap strip-in">
+    <div><b>4,6/5</b><span>sur 1 177 avis Google</span></div>
+    <div><b>+ 15 ans</b><span>de sélection halal premium</span></div>
+    <div><b>48 h</b><span>pour être livré partout en France</span></div>
+    <div><b>0 à 4 °C</b><span>de la découpe à votre réfrigérateur</span></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-t">
+  <span>Wagyu</span><span>Black Angus</span><span>Bœuf de Galice</span><span>Bœuf maturé</span><span>Bœuf argentin</span><span>Poulet de Bresse</span><span>Agneau bio du Périgord</span><span>Bœuf bio du Limousin</span><span>Cecina de León</span>
+  <span>Wagyu</span><span>Black Angus</span><span>Bœuf de Galice</span><span>Bœuf maturé</span><span>Bœuf argentin</span><span>Poulet de Bresse</span><span>Agneau bio du Périgord</span><span>Bœuf bio du Limousin</span><span>Cecina de León</span>
+</div></div>
+
+<section class="sec" id="exception">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><p class="eyebrow">Viandes d’exception</p><h2 class="h-l">Nos viandes<br><em>de caractère</em></h2></div>
+      <p class="lead reveal" style="--d:.1s">Nous sélectionnons les meilleures races et les plus beaux spécimens. Cinq signatures, à réserver en ligne et à retrouver dans notre cave de maturation.</p>
+    </div>
+    <div class="breeds">
+      <a class="breed reveal" href="boutique.html#exception"><span class="no">N° 01</span><img src="img/maturation.webp" alt="Train de côtes de bœuf en cave de maturation" loading="lazy" width="1067" height="1600"><small>Notre cave de maturation</small><h3>Bœuf maturé</h3><p><span>Entrecôte et côte de bœuf maturées</span><b data-from="mature"></b></p></a>
+      <a class="breed reveal" style="--d:.08s" href="boutique.html#exception"><span class="no">N° 02</span><img src="img/p/543.webp" alt="Entrecôte Wagyu" loading="lazy" width="720" height="480"><small>Race d’origine japonaise</small><h3>Wagyu</h3><p><span>Entrecôte, côte, picanha</span><b data-from="wagyu"></b></p></a>
+      <a class="breed reveal" style="--d:.16s" href="boutique.html#exception"><span class="no">N° 03</span><img src="img/p/549.webp" alt="Côte de bœuf Black Angus" loading="lazy" width="720" height="480"><small>Race d’origine britannique</small><h3>Black Angus</h3><p><span>Entrecôte, côte, filet</span><b data-from="angus"></b></p></a>
+      <a class="breed reveal" style="--d:.08s" href="boutique.html#exception"><span class="no">N° 04</span><img src="img/p/719.webp" alt="Côte de bœuf de Galice" loading="lazy" width="720" height="480"><small>Race d’origine espagnole</small><h3>Galice</h3><p><span>Entrecôte, côte, filet</span><b data-from="galice"></b></p></a>
+      <a class="breed reveal" style="--d:.16s" href="boutique.html#exception"><span class="no">N° 05</span><img src="img/p/714.webp" alt="Entrecôte de bœuf argentin" loading="lazy" width="720" height="480"><small>Race d’origine argentine</small><h3>Argentin</h3><p><span>Entrecôte</span><b data-from="argentin"></b></p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec panel">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><p class="eyebrow">Notre sélection</p><h2 class="h-l">Les pièces <em>du moment</em></h2></div>
+      <div class="reveal" style="justify-self:end;--d:.1s"><a class="link" href="boutique.html#all">Voir les 150 produits <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.500 3.500 14 8l-4.500 4.500"/></svg></a></div>
+    </div>
+    <div class="rail reveal" id="selection"></div>
+  </div>
+</section>
+
+<section class="sec paper" id="maison">
+  <div class="wrap split">
+    <div class="duo reveal">
+      <div class="arch"><img src="img/cote-main.webp" alt="Un boucher présente une côte de bœuf" loading="lazy" width="1067" height="1600"></div>
+      <div class="sm"><img src="img/geste.webp" alt="Préparation de tournedos à la main" loading="lazy" width="1067" height="1600"></div>
+    </div>
+    <div class="reveal" style="--d:.12s">
+      <p class="eyebrow">Le savoir-faire</p>
+      <h2 class="h-l">Aussitôt découpée,<br><em>aussitôt préparée</em></h2>
+      <p class="lead" style="margin-top:1.4rem">Vous retrouvez en ligne la même rigueur et la même exigence que dans notre boucherie de Carrières-sous-Poissy.</p>
+      <ul class="pts">
+        <li><i>01</i><div><h3>Une sélection halal rigoureuse</h3><p>Notre propre démarche de sélection des abattoirs et des fournisseurs, pour une traçabilité halal sans compromis.</p></div></li>
+        <li><i>02</i><div><h3>Découpée le jour même</h3><p>Viandes et volailles sont préparées le matin par nos bouchers, spécialement pour votre commande.</p></div></li>
+        <li><i>03</i><div><h3>Un froid parfaitement maîtrisé</h3><p>Un colis réfrigéré qui maintient vos viandes entre 0 et 4 °C pendant 48 h, à température constante.</p></div></li>
+      </ul>
+      <a class="btn btn-ink" href="maison.html">Découvrir la maison</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <img src="img/bresse.webp" alt="Volailles de Bresse pour les fêtes" loading="lazy" width="1600" height="1200">
+  <div class="wrap"><div class="band-in reveal">
+    <p class="eyebrow">Fêtes de fin d’année</p>
+    <h2 class="h-l">La table de fêtes<br><em>se réserve maintenant</em></h2>
+    <ul class="chips"><li>Chapon de Bresse</li><li>Chapon fermier</li><li>Dinde fermière</li><li>Poularde</li><li>Canard</li><li>Foie gras maison</li><li>Farces maison</li></ul>
+    <div class="hero-cta" style="animation:none"><a class="btn" href="boutique.html#fetes">Composer ma table</a><a class="btn btn-ghost" href="reservation.html#sur-mesure">Commande sur mesure</a></div>
+  </div></div>
+</section>
+<section class="sec" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap"><div class="rail reveal" id="fetesRail"></div></div>
+</section>
+
+<section class="sec paper" id="service">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><p class="eyebrow">Réserver en ligne</p><h2 class="h-l">Trois gestes,<br><em>et c’est prêt</em></h2></div>
+      <p class="lead reveal" style="--d:.1s">Choisissez vos pièces, réservez votre créneau, nous préparons tout le jour même. Paiement 100 % sécurisé avec 3D Secure.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><i>1</i><h3>Composez</h3><p>Choisissez vos viandes, la découpe et la préparation : entier, en tranches, en tournedos, nature ou mariné.</p></div>
+      <div class="step"><i>2</i><h3>Réservez votre créneau</h3><p>Retrait Drive à la boucherie ou livraison à domicile : vous choisissez le jour et l’heure qui vous conviennent.</p></div>
+      <div class="step"><i>3</i><h3>Retirez ou recevez</h3><p>Votre commande est découpée le jour même et vous attend au frais, ou voyage en colis réfrigéré jusqu’à chez vous.</p></div>
+    </div>
+    <div class="infos">
+      <div class="info reveal"><h3>Retrait Drive</h3>
+        <table><tr><td>Commande entre 8 h et 11 h</td><td>Retrait de 10 h à 13 h</td></tr><tr><td>Commande de 11 h 01 à 17 h</td><td>Retrait de 16 h à 19 h</td></tr><tr><td>Commande après 17 h</td><td>Le lendemain dès 10 h</td></tr></table>
+        <small>Gratuit. Environ 2 h de préparation. 598 route d’Andrésy, Carrières-sous-Poissy.</small></div>
+      <div class="info reveal" style="--d:.1s"><h3>Livraison en 48 h</h3>
+        <table><tr><td>Moins de 80 € d’achat</td><td>20 €</td></tr><tr><td>De 80 € à 120 € d’achat</td><td>10 €</td></tr><tr><td>À partir de 120 € d’achat</td><td>Offerte</td></tr></table>
+        <small>Partout en France avec Chronofresh, le service d’expédition froid de Chronopost. Sous certaines conditions.</small></div>
+    </div>
+    <p style="text-align:center;margin:44px 0 0" class="reveal"><a class="btn btn-ink" href="reservation.html">Réserver mon créneau</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><p class="eyebrow">La boutique</p><h2 class="h-l">À chaque envie,<br><em>sa viande</em></h2></div>
+      <p class="lead reveal" style="--d:.1s">Pour vos grillades, vos recettes traditionnelles, vos plats mijotés et vos repas de fête.</p>
+    </div>
+    <div class="uni">
+      <a class="reveal" href="boutique.html#boeuf"><img src="img/etal-boeuf.webp" alt="" loading="lazy"><div><h3>Bœuf</h3><small>Tradition et Bio</small></div></a>
+      <a class="reveal" style="--d:.06s" href="boutique.html#veau"><img src="img/p/34.webp" alt="" loading="lazy"><div><h3>Veau</h3><small>Origine France</small></div></a>
+      <a class="reveal" style="--d:.12s" href="boutique.html#agneau"><img src="img/p/18.webp" alt="" loading="lazy"><div><h3>Agneau</h3><small>Tradition et Bio</small></div></a>
+      <a class="reveal" style="--d:.18s" href="boutique.html#volaille"><img src="img/volailles.webp" alt="" loading="lazy"><div><h3>Volaille</h3><small>Fermière, Bresse, Bio</small></div></a>
+      <a class="reveal" href="boutique.html#preparation"><img src="img/brochettes.webp" alt="" loading="lazy"><div><h3>Préparations maison</h3><small>Brochettes, kebabs</small></div></a>
+      <a class="reveal" style="--d:.06s" href="boutique.html#grillade"><img src="img/merguez.webp" alt="" loading="lazy"><div><h3>Grillades</h3><small>Merguez maison</small></div></a>
+      <a class="reveal" style="--d:.12s" href="boutique.html#charcuterie"><img src="img/cecina.webp" alt="" loading="lazy"><div><h3>Charcuterie</h3><small>Cecina, bresaola</small></div></a>
+      <a class="reveal" style="--d:.18s" href="boutique.html#traiteur"><img src="img/plateaux.webp" alt="" loading="lazy"><div><h3>Traiteur</h3><small>Plateaux de 4 à 30 convives</small></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap rev">
+    <div class="reveal">
+      <p class="eyebrow">Ce qu’en disent nos clients</p>
+      <h2 class="h-m">La confiance de plus de mille clients</h2>
+      <!-- CONFIRM: chiffres de la fiche Google au 16/12/2026 -->
+      <div class="score"><b>4,6</b><span><span class="stars">★★★★★</span><br>1 177 avis sur Google</span></div>
+      <div class="bars">
+        <div><span>5</span><i style="--w:85.6%"></i><span>1 007</span></div>
+        <div><span>4</span><i style="--w:4.8%"></i><span>56</span></div>
+        <div><span>3</span><i style="--w:2%"></i><span>23</span></div>
+        <div><span>2</span><i style="--w:1.4%"></i><span>16</span></div>
+        <div><span>1</span><i style="--w:6.4%"></i><span>75</span></div>
+      </div>
+    </div>
+    <div class="quote reveal" style="--d:.12s">
+      <!-- Avis Google réel (extrait), relevé le 16/12/2026. CONFIRM: accord pour citation avant mise en ligne -->
+      <blockquote>« Toujours une boucherie propre, avec des produits frais et de qualité. La viande est excellente et le service toujours top. »</blockquote>
+      <cite>Jihane A. · Avis Google</cite>
+      <div class="themes"><span>Les avis parlent de</span><span><b>qualité</b> · 103 avis</span><span><b>vendeurs</b> · 51 avis</span><span><b>merguez</b> · 23 avis</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pro">
+  <div class="split" style="gap:0">
+    <figure class="pro-img"><img src="img/comptoir-2.webp" alt="Le comptoir de la Boucherie Nyaa" loading="lazy" width="1200" height="1600"></figure>
+    <div class="pro-txt reveal" style="padding-inline:clamp(24px,6vw,96px)">
+      <p class="eyebrow">Professionnels</p>
+      <blockquote>De nombreux grands restaurants étoilés et palaces parisiens font déjà confiance à <em style="color:var(--brass-l)">Boucherie Nyaa.</em></blockquote>
+      <p class="lead">Restaurants, hôtels, traiteurs, brasseries : un service et des tarifs adaptés à votre activité, avec une qualité constante.</p>
+      <p style="margin-top:2rem"><a class="btn btn-ghost" href="maison.html#pro">Ouvrir un compte professionnel</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visite">
+  <div class="wrap">
+    <div class="visit reveal">
+      <div class="visit-info">
+        <p class="eyebrow">Nous rendre visite</p>
+        <h2 class="h-m">La boucherie</h2>
+        <p class="addr">598 route d’Andrésy<br>78955 Carrières-sous-Poissy</p>
+        <span class="open" data-open-badge></span>
+        <table class="hours" data-hours></table>
+        <div class="contact-l"><a href="tel:+33139743880">01 39 74 38 80</a><a href="mailto:contact@boucherie-nyaa.com" style="font-size:1.05rem">contact@boucherie-nyaa.com</a></div>
+        <p style="margin:2rem 0 0"><a class="link" href="https://www.google.com/maps/search/?api=1&query=Boucherie+Nyaa+598+route+d%27Andr%C3%A9sy+Carri%C3%A8res-sous-Poissy" target="_blank" rel="noopener">Itinéraire <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 8h13M9.500 3.500 14 8l-4.500 4.500"/></svg></a></p>
+      </div>
+      <iframe title="Plan d’accès à la Boucherie Nyaa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2619.8982454713196!2d2.0400193768295485!3d48.955423371345546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e68bc398c769cf%3A0xa59f370289991e2f!2sBoucherie%20Nyaa%20-%20Viande%20Halal%20et%20Bio%20en%20livraison!5e0!3m2!1sfr!2sfr!4v1776353751036!5m2!1sfr!2sfr"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
